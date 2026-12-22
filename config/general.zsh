@@ -10,7 +10,6 @@ alias tf='tail -f -n 100'
 
 # VIM
 alias m='mvim --remote-silent'
-alias mvim="/Applications/MacVim.app/Contents/MacOS/Vim -g"
 
 # Directories
 alias downloads="cd $HOME/Downloads"
@@ -56,7 +55,7 @@ fi
 
 # Editor
 export EDITOR=vim
-export VISUAL=mvim
+export VISUAL='mvim -f'
 export GIT_EDITOR=vim
 export SVN_EDITOR=vim
 
@@ -73,9 +72,12 @@ function psg {
 
 # Edit hosts-file
 if [ "`id -u`" -eq 0 ]; then
-  alias hosts="mvim /etc/hosts"
+  alias hosts="/Applications/MacVim.app/Contents/bin/mvim /etc/hosts"
 else
-  alias hosts="sudo mvim /etc/hosts"
+  alias hosts="sudo /Applications/MacVim.app/Contents/bin/mvim /etc/hosts"
 fi
 
 export PATH="$PATH:/Applications/Visual Studio Code.app/Contents/Resources/app/bin"
+
+# MacVim, last so its vim does not replace the system vim
+export PATH="$PATH:/Applications/MacVim.app/Contents/bin"
