@@ -11,12 +11,31 @@ function finish {
 }
 
 function prompt_type {
-  status=$(git status 2> /dev/null)
-  if [[ $? == 0 ]]; then
+  # The untracked cache saves a scan of all directories in big repositories
+  if status=$(git -c core.untrackedCache=true status --porcelain=v2 --branch 2> /dev/null); then
+    parse_status
     git_prompt
   else
     normal_prompt
   fi
+}
+
+# Read branch, upstream and changes from a single git status
+function parse_status {
+  oid="" head="" ahead=0 behind=0 dirty=""
+  while IFS= read -r line; do
+    case $line in
+      "# branch.oid "*) oid=${line#"# branch.oid "} ;;
+      "# branch.head "*) head=${line#"# branch.head "} ;;
+      "# branch.ab "*)
+        ab=${line#"# branch.ab +"}
+        ahead=${ab%% *}
+        behind=${ab##*-}
+        ;;
+      "#"*) ;;
+      ?*) dirty=1; break ;;
+    esac
+  done <<< "$status"
 }
 
 function append {
@@ -36,12 +55,9 @@ function exit_code_color {
 }
 
 function minutes_since_last_commit {
-  now=`date +%s`
-  last_commit=`git log --pretty=format:'%at' -1 2>/dev/null`
-  if $lastcommit ; then
-    seconds_since_last_commit=$((now-last_commit))
-    minutes_since_last_commit=$((seconds_since_last_commit/60))
-    echo $minutes_since_last_commit
+  last_commit=$(git log -1 --format=%at 2>/dev/null)
+  if [ -n "$last_commit" ]; then
+    echo $((($(date +%s)-last_commit)/60))
   else
     echo "-1"
   fi
@@ -75,15 +91,11 @@ function time_since_last_commit {
 }
 
 function branch_or_commit {
-  branch=$(git branch | grep '^\*' | sed 's/^\*\ //')
-  if [ "$branch" == "(no branch)" ]; then
+  if [ "$head" == "(detached)" ]; then
     # when not on any branch, always color red
-    echo "$red$(git rev-list -n 1 --abbrev-commit HEAD)"
-  elif [ "$branch" == "" ]; then
-    # you are not on any branch or commit
-    echo "$red???"
+    echo "$red${oid:0:8}"
   else
-    echo $branch
+    echo "$head"
   fi
 }
 
@@ -101,12 +113,9 @@ function git_prompt {
 }
 
 function in_rebase {
-  if [ -n "$basedir" ]; then
-    dir=$basedir
-  else
-    dir='.'
-  fi
-  if [[ -d $dir/.git/rebase-apply ]]; then
+  # Ask git for the directory, because .git is a file in a worktree
+  gitdir=$(git rev-parse --git-dir)
+  if [[ -d $gitdir/rebase-apply || -d $gitdir/rebase-merge ]]; then
     space
     append $yellow
     append "rebasing!"
@@ -120,7 +129,7 @@ function branch {
   else
     append $red
   fi
-  append $branch
+  append "$branch"
 }
 
 function normal_prompt {
@@ -128,19 +137,19 @@ function normal_prompt {
 }
 
 function clean {
-  echo $status | grep "nothing to commit, working tree clean" > /dev/null
+  [ -z "$dirty" ]
 }
 
 function ahead {
-  echo $status | grep 'Your branch is ahead' > /dev/null
+  [ "$ahead" -gt 0 ] && [ "$behind" -eq 0 ]
 }
 
 function diverged {
-  echo $status | grep 'have diverged' > /dev/null
+  [ "$ahead" -gt 0 ] && [ "$behind" -gt 0 ]
 }
 
 function behind {
-  echo $status | grep 'Your branch is behind' > /dev/null
+  [ "$behind" -gt 0 ] && [ "$ahead" -eq 0 ]
 }
 
 function basedir {
