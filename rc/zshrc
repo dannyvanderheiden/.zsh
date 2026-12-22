@@ -23,3 +23,8 @@ source $HOME/.zsh/config/rbenv.zsh
 
 # User-installed tools, e.g. the CodeRabbit CLI
 export PATH="$HOME/.local/bin:$PATH"
+
+# Coding agents and scripts trip over single-letter aliases
+if [[ ! -o interactive || -n $CLAUDECODE ]]; then
+  unalias -m '?'
+fi
