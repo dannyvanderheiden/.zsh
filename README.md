@@ -13,7 +13,11 @@ Run the following to install the ZSH settings:
 
     ./script/install
 
-The installation will symlink the available dot files.
+The installation will symlink `~/.zshrc` and install the packages in the
+`Brewfile`. Install [Homebrew](https://brew.sh) first.
+
+Personal settings are not in git. Copy `config/personal.zsh` from another
+machine, or start from `config/personal.example.zsh`.
 
 
 ## Upgrading

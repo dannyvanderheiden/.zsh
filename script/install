@@ -1,7 +1,7 @@
 #!/bin/sh
 set -e
 
-current=`pwd`
+current=$(cd "$(dirname "$0")/.." && pwd)
 
 echo "Installing Z shell..."
 
@@ -9,7 +9,25 @@ file="zshrc"
 dest="$HOME/.$file"
 source="$current/rc/$file"
 
+# Keep an existing file that is not our symlink
+if [ -e "$dest" ] && [ ! -L "$dest" ]; then
+  backup="$dest.backup-$(date +%Y%m%d%H%M%S)"
+  echo "Keeping existing $dest as $backup"
+  mv "$dest" "$backup"
+fi
+
 echo "Creating symlink: $file"
-ln -fs $source $dest
+ln -fs "$source" "$dest"
+
+if [ -x /opt/homebrew/bin/brew ]; then
+  echo "Installing Homebrew packages..."
+  /opt/homebrew/bin/brew bundle --no-upgrade --file="$current/Brewfile"
+else
+  echo "Homebrew not found. Install it from https://brew.sh and run this script again."
+fi
+
+if [ ! -f "$current/config/personal.zsh" ]; then
+  echo "No config/personal.zsh yet. Copy it from your old Mac or from config/personal.example.zsh."
+fi
 
 echo "Done!"
