@@ -30,7 +30,6 @@ alias la='git la'
 alias aa='git add --all'
 
 alias d='git diff'
-alias df='git diff'
 alias dc='git diff --cached'
 
 alias f='git fetch'
