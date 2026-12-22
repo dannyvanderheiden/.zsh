@@ -55,7 +55,7 @@ function r() {
 
 # Install bundler when needed, update gems and execute command when arguments are passed
 function b() {
-  gem which bundler > /dev/null 2>&1 || gem install bundler --no-ri --no-rdoc
+  gem which bundler > /dev/null 2>&1 || gem install bundler --no-document
   bundle check || bundle install
   if [ $1 ]; then
     bundle exec $*
