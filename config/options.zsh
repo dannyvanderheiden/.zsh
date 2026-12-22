@@ -8,8 +8,8 @@ export SHELL=$(which zsh)
 # Options
 ##########
 
-# Multiple zsh's all append to same history file (rather than last # overwrites)
-setopt appendhistory
+# Share history between all open sessions
+setopt share_history
 # Beep!
 setopt beep
 # Treat the #, ~ and ^ characters as part of patterns for filename generation
@@ -29,8 +29,8 @@ RPROMPT=''
 
 # History
 HISTFILE=~/.histfile
-HISTSIZE=2000
-SAVEHIST=2000
+HISTSIZE=100000
+SAVEHIST=100000
 # Don't write these commands to the history file
 HISTORY_IGNORE='(ls|ll|la|l.|pwd|exit|clear|clr)'
 
