@@ -1,14 +1,6 @@
 # Settings
 ##########
 
-# Ruby
-export RUBY_HEAP_MIN_SLOTS=1100000
-export RUBY_GC_HEAP_INIT_SLOTS=1100000
-
-export RUBY_GC_MALLOC_LIMIT=110000000
-export RUBY_HEAP_FREE_MIN=20000
-export RUBY_HEAP_SLOTS_GROWTH_FACTOR=1
-
 # Editor
 export BUNDLER_EDITOR='mvim'
 export GEMEDITOR='mvim'
