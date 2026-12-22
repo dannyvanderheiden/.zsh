@@ -5,7 +5,7 @@ alias cdb='base=$(git rev-parse --show-cdup) && cd $base'
 
 alias clb='git branch --merged | grep -Ev "(^[*+]|master|staging|^ *main$)" | xargs git branch -d'
 
-alias upstash='git stash && git pull --ff-only && git stash pop'
+alias upstash='git pull --ff-only --autostash'
 
 alias push='git push'
 
