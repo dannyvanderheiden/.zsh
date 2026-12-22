@@ -1,1 +1,3 @@
-eval "$(rbenv init - zsh)"
+if (( $+commands[rbenv] )); then
+  eval "$(rbenv init - zsh)"
+fi
