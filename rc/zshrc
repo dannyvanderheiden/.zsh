@@ -1,3 +1,6 @@
+# Keep only the first occurrence of each path
+typeset -U path fpath
+
 # Define project parent directories to create aliases
 PROJECT_PARENT_DIRS=()
 
