@@ -13,6 +13,9 @@ export RUBY_HEAP_SLOTS_GROWTH_FACTOR=1
 export BUNDLER_EDITOR='mvim'
 export GEMEDITOR='mvim'
 
+# libpq don't try GSSAPI at all
+export PGGSSENCMODE=disable
+
 
 # Aliases
 #########
