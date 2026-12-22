@@ -7,7 +7,7 @@ This repository contains my ZSH settings.
 
 Run the following to install the ZSH settings:
 
-    git clone git://github.com/dannyvanderheiden/.zsh.git ~/.zsh
+    git clone https://github.com/dannyvanderheiden/.zsh.git ~/.zsh
 
     cd ~/.zsh
 
