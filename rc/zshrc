@@ -20,6 +20,7 @@ source $HOME/.zsh/config/title.zsh
 source $HOME/.zsh/config/git.zsh
 source $HOME/.zsh/config/ruby.zsh
 source $HOME/.zsh/config/rbenv.zsh
+source $HOME/.zsh/config/fzf.zsh
 
 # User-installed tools, e.g. the CodeRabbit CLI
 export PATH="$HOME/.local/bin:$PATH"
