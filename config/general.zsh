@@ -46,9 +46,6 @@ export LC_ALL=en_US.UTF-8
 
 # Paths
 export PATH="/sbin:$PATH"
-if [[ -d "$HOME/.rvm/bin" ]]; then
-  export PATH=$PATH:$HOME/.rvm/bin
-fi
 if [[ -d "/usr/local/sbin" ]]; then
   export PATH=$PATH:/usr/local/sbin
 fi
