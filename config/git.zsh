@@ -35,9 +35,6 @@ alias dc='git diff --cached'
 alias f='git fetch'
 alias fetch='git fetch'
 
-alias home_config='git config user.email "$GIT_USER_HOME_EMAIL"; export current_config_mode=$(config_mode)'
-alias work_config='git config user.email "$GIT_USER_WORK_EMAIL"; export current_config_mode=$(config_mode)'
-
 
 # Functions
 ###########
@@ -62,21 +59,6 @@ unstage() {
   echo
   git status
 }
-
-# Retrieve the current config mode (Home or Work)
-function config_mode {
-  user_email=$(git config user.email)
-
-  if [[ "$user_email" == "$GIT_USER_HOME_EMAIL" ]]; then
-    current_mode="home"
-  else
-    current_mode="work"
-  fi
-
-  echo $current_mode
-}
-
-export current_config_mode=$(config_mode)
 
 # Reset commit dates to original dates after a rebase/reword
 function reset_date {
